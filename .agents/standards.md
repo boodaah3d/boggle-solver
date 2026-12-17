@@ -14,6 +14,7 @@ No prior contribution guidance. [src/solver.js](../src/solver.js) is the style r
 
 ## Testing and verification
 
+- No CI: tests run locally. `.githooks/pre-push` runs `npm test` before every push (enable per clone with `npm run setup-hooks`); don't bypass it.
 - `npm test` must pass. Behavior changes need a test; the random-board cross-check against a naive trie guards the search.
 - Performance-sensitive edits: run `npm run bench` before and after and report both.
 - UI changes: load the page (`npm start`) and check a solve in a browser; say so if not done.

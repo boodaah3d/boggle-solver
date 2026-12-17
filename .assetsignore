@@ -2,6 +2,7 @@
 .assetsignore
 wrangler.jsonc
 .agents
+.githooks
 .claude
 .gitignore
 test

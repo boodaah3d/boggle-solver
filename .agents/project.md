@@ -40,7 +40,7 @@ Run from the repository root. Requires Node 20+ (verified on v24). Python 3 only
 | `node src/cli.js "tapo rsen ilmd euna"` | 248 words, identical to legacy PHP output |
 | `npm start` | serves on :8000; UI loaded and solved in the browser pane (not tested on other browsers) |
 
-There is no linter, type checker, build, or CI.
+There is no linter, type checker, build, or CI. `npm run setup-hooks` points git at `.githooks/`, whose `pre-push` hook runs `npm test`.
 
 ## Domain terms and significant decisions
 

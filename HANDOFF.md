@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## State
 
-Complete and working. The 2014 PHP/jQuery app was rewritten as a static, dependency-free ES-module project (see [README.md](README.md)). Nothing is deployed from this repo; the old demo at boodaah.com/boggle still serves the PHP version, if it is still up.
+Complete and working. The 2014 PHP/jQuery app was rewritten as a static, dependency-free ES-module project (see [README.md](README.md)). Deployed to Cloudflare Workers (static assets, free tier) at https://boggle-solver.kennethferguson.workers.dev, auto-built from `main` on every push. The old PHP demo at boodaah.com/boggle is separate and may still be up.
 
 Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.4 s for the PHP on the same board), identical 248-word output to the legacy solver on one board, web UI solves and shows paths in the in-app browser.
 
@@ -16,6 +16,12 @@ Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.
 - **Removed**: `index.php`, Bootstrap/jQuery, the `cubes/` photo set (Leo Reynolds; CSS tiles replace them), `wordlist.txt`. All recoverable from git history.
 - **Added**: Qu tile support everywhere, scoring, solution paths (hover a word in the UI), 5x5 boards, CLI, shake via real Boggle dice.
 
+## Deployment
+
+- Cloudflare builds from GitHub: build command empty, deploy command `npx wrangler deploy`. Config is `wrangler.jsonc` (serves the repo root as static assets).
+- `.assetsignore` controls what gets published. The root is published as-is, so **anything not listed there is public**. The first deploy accidentally published the build machine's `.git/` (only the public repo URL, no secrets) and `.wrangler/`; fixed in `294de80`. When adding new top-level files or folders that aren't part of the site, add them to `.assetsignore`.
+- Tests run locally, not in CI: `.githooks/pre-push` runs `npm test` (enable per clone with `npm run setup-hooks`).
+
 ## Gotchas
 
 - `q` always means the Qu tile. In contiguous text, `qu` is one tile; write `q u` for Qu then a separate U.
@@ -24,7 +30,7 @@ Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.
 
 ## Possible next steps
 
-1. Deploy as static files (GitHub Pages / existing host) and replace the old demo.
+1. Point the old boodaah.com/boggle address at the Cloudflare deployment (or a custom domain) and retire the PHP demo.
 2. Swap in a tournament dictionary (TWL/SOWPODS) — pick one and check licensing.
-3. Add CI running `npm test`.
+3. (Decided: no CI. Tests run locally via the `pre-push` hook.)
 4. Compare against legacy on more boards if extra confidence is wanted (the PHP is at commit `3ad2add`).

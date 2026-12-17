@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run the test suite locally before every push; a failure blocks the push.
+# Enable once per clone with: npm run setup-hooks
+echo "pre-push: npm test"
+npm test --silent || { echo "pre-push: tests failed, push blocked." >&2; exit 1; }

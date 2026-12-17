@@ -7,6 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
+    "setup-hooks": "git config core.hooksPath .githooks",
     "bench": "node scripts/bench.mjs",
     "solve": "node src/cli.js",
     "start": "python3 -m http.server 8000"
