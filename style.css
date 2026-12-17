@@ -18,3 +18,4 @@ button.secondary { background: #8888; }
 #results li { padding: 1px 0; cursor: default; }
 #results li:hover { color: var(--accent); font-weight: 700; }
 .muted { text-align: center; color: #888; font-size: .8rem; }
+.credit a { color: inherit; }

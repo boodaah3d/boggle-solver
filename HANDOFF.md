@@ -6,15 +6,22 @@ Last updated: 2026-12-17
 
 Complete and working. The 2014 PHP/jQuery app was rewritten as a static, dependency-free ES-module project (see [README.md](README.md)). Deployed to Cloudflare Workers (static assets, free tier) at https://boggle-solver.kennethferguson.workers.dev, auto-built from `main` on every push. The old PHP demo at boodaah.com/boggle has been down for a long time; the GitHub repo's URL now points at the Cloudflare site.
 
-Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.4 s for the PHP on the same board), identical 248-word output to the legacy solver on one board, web UI solves and shows paths in the in-app browser.
+Verified 2026-12-16 (before the dictionary switch; after it: `npm test` 9 pass, ~0.12 ms/board): `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.4 s for the PHP on the same board), identical 248-word output to the legacy solver on one board, web UI solves and shows paths in the in-app browser.
 
 ## What changed and why
 
 - **Algorithm**: legacy PHP did `strpos` over the 2.8 MB word file for every partial path (and a linear `in_array` for dupes). Now: sorted array + `[lo, hi)` prefix-range narrowing by binary search. Chosen over a trie because it needs no build step or memory-heavy node table (a 26-way trie for 210k words is ~60 MB), and it is already fast enough.
 - **Client-side**: the original JS version was abandoned because it needed thousands of server requests to check words. With the dictionary fetched once (~2 MB, gzips well) that problem no longer exists, so the PHP server is gone.
-- **Dictionary**: regenerated as `data/words.txt` (lowercase only, 3+ letters). The old matcher was case-sensitive, so proper nouns like `{Aaron}` never matched; behavior is preserved.
+- **Dictionary**: switched to NASPA's NWL2023 (196,494 words of 3+ letters in `data/words.txt`, built from the member-downloaded definitions file with `scripts/build-wordlist.mjs`). The 2014 list was a large Webster-style list (210,540 usable words) with many obscure non-tournament words; legacy-equivalence results (248 words on the sample board) therefore no longer apply, the same board now yields 267 words.
 - **Removed**: `index.php`, Bootstrap/jQuery, the `cubes/` photo set (Leo Reynolds; CSS tiles replace them), `wordlist.txt`. All recoverable from git history.
 - **Added**: Qu tile support everywhere, scoring, solution paths (hover a word in the UI), 5x5 boards, CLI, shake via real Boggle dice.
+
+## Dictionary licence (NWL2023)
+
+- Source: https://scrabbleplayers.org/w/NWL2023; licensing: https://scrabbleplayers.org/w/Licensing (contact info@scrabbleplayers.org). NASPA's pages say members offering free software may include NWL2023 "with appropriate credit and links" and "should contact us for details"; there is a free annual-renewable Community licence for noncommercial, small-scale sites.
+- Credit is in the `index.html` footer and `README.md`. The wording is ours, because NASPA's pages specify none: replace it with NASPA's exact wording if they give one.
+- **Unconfirmed** (as of 2026-12-17): NASPA's written confirmation of the licence and credit text, and whether publishing `data/words.txt` in this public GitHub repo and serving it from the public site is allowed. The pages are silent on redistribution. Renewal is annual, so note the date once licensed.
+- The NASPA source file (with definitions) is git-ignored (`NWL2023*.txt`) and must not be committed.
 
 ## Deployment
 
@@ -31,6 +38,5 @@ Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.
 ## Possible next steps
 
 1. Optional: attach a custom domain to the Cloudflare Worker.
-2. Swap in a tournament dictionary (TWL/SOWPODS) — pick one and check licensing.
+2. Get NASPA's confirmation of licence, credit wording and public-repo redistribution (see above); record the renewal date.
 3. (Decided: no CI. Tests run locally via the `pre-push` hook.)
-4. Compare against legacy on more boards if extra confidence is wanted (the PHP is at commit `3ad2add`).
