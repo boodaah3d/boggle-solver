@@ -2,6 +2,8 @@
 
 Fast Boggle solver. Dependency-free ES modules that run in Node (CLI, tests) and the browser (static page). Solves a 4x4 board in about 0.1 ms.
 
+Live: https://boggle-solver.kennethferguson.workers.dev
+
 ## Use
 
 ```sh

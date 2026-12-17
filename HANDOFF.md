@@ -4,7 +4,7 @@ Last updated: 2026-12-17
 
 ## State
 
-Complete and working. The 2014 PHP/jQuery app was rewritten as a static, dependency-free ES-module project (see [README.md](README.md)). Deployed to Cloudflare Workers (static assets, free tier) at https://boggle-solver.kennethferguson.workers.dev, auto-built from `main` on every push. The old PHP demo at boodaah.com/boggle is separate and may still be up.
+Complete and working. The 2014 PHP/jQuery app was rewritten as a static, dependency-free ES-module project (see [README.md](README.md)). Deployed to Cloudflare Workers (static assets, free tier) at https://boggle-solver.kennethferguson.workers.dev, auto-built from `main` on every push. The old PHP demo at boodaah.com/boggle has been down for a long time; the GitHub repo's URL now points at the Cloudflare site.
 
 Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.4 s for the PHP on the same board), identical 248-word output to the legacy solver on one board, web UI solves and shows paths in the in-app browser.
 
@@ -30,7 +30,7 @@ Verified 2026-12-16: `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.
 
 ## Possible next steps
 
-1. Point the old boodaah.com/boggle address at the Cloudflare deployment (or a custom domain) and retire the PHP demo.
+1. Optional: attach a custom domain to the Cloudflare Worker.
 2. Swap in a tournament dictionary (TWL/SOWPODS) — pick one and check licensing.
 3. (Decided: no CI. Tests run locally via the `pre-push` hook.)
 4. Compare against legacy on more boards if extra confidence is wanted (the PHP is at commit `3ad2add`).
