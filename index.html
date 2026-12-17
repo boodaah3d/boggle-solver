@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boggle Solver</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Boggle Solver</h1>
+    <div id="grid" role="group" aria-label="Boggle board"></div>
+    <div class="actions">
+      <button id="shake" type="button">Shake</button>
+      <button id="clear" type="button" class="secondary">Clear</button>
+    </div>
+    <p id="stats" aria-live="polite"></p>
+    <ul id="results"></ul>
+    <p id="status" class="muted"></p>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "boggle-solver",
+  "version": "2.0.0",
+  "description": "Fast Boggle solver: dependency-free ES modules for Node and the browser.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "bench": "node scripts/bench.mjs",
+    "solve": "node src/cli.js",
+    "start": "python3 -m http.server 8000"
+  }
+}

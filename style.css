@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; --accent: #2e7d32; }
+body { font: 16px/1.4 system-ui, sans-serif; margin: 0; }
+main { max-width: 360px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; text-align: center; }
+#grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cell {
+  aspect-ratio: 1; width: 100%; box-sizing: border-box; text-align: center;
+  font: 700 1.8rem system-ui, sans-serif; text-transform: uppercase;
+  border: 2px solid #8886; border-radius: 10px; padding: 0; position: relative;
+}
+.cell.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cell.on::after { content: attr(data-step); }
+.actions { display: flex; gap: 10px; justify-content: center; margin: 14px 0; }
+button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: #8888; }
+#stats { text-align: center; font-weight: 600; }
+#results { columns: 3; list-style: none; padding: 0; font-family: ui-monospace, monospace; }
+#results li { padding: 1px 0; cursor: default; }
+#results li:hover { color: var(--accent); font-weight: 700; }
+.muted { text-align: center; color: #888; font-size: .8rem; }
