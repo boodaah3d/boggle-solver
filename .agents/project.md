@@ -50,5 +50,5 @@ There is no linter, type checker, build, or CI. `npm run setup-hooks` points git
 
 ## Open questions and setup evidence
 
-- NWL2023 licence: confirm the NASPA Community/Developer terms, the exact credit wording, and that publishing `data/words.txt` in a public repo is allowed (see HANDOFF.md).
+- NWL2023 licence: owner judged credit + links sufficient (HANDOFF.md); no written NASPA confirmation. Re-check terms annually.
 - Inspected: legacy `index.php`, rewritten sources, tests. Legacy-equivalence was checked on one board, before the dictionary switch; no further comparison is planned.

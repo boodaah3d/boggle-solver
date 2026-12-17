@@ -20,7 +20,7 @@ Verified 2026-12-16 (before the dictionary switch; after it: `npm test` 9 pass, 
 
 - Source: https://scrabbleplayers.org/w/NWL2023; licensing: https://scrabbleplayers.org/w/Licensing (contact info@scrabbleplayers.org). NASPA's pages say members offering free software may include NWL2023 "with appropriate credit and links" and "should contact us for details"; there is a free annual-renewable Community licence for noncommercial, small-scale sites.
 - Credit is in the `index.html` footer and `README.md`. The wording is ours, because NASPA's pages specify none: replace it with NASPA's exact wording if they give one.
-- **Unconfirmed** (as of 2026-12-17): NASPA's written confirmation of the licence and credit text, and whether publishing `data/words.txt` in this public GitHub repo and serving it from the public site is allowed. The pages are silent on redistribution. Renewal is annual, so note the date once licensed.
+- **Owner's determination (2026-12-17)**: Kenneth checked NASPA's terms and concluded that including the list with credit is sufficient, and noted the same file is already in several public GitHub repos. No written confirmation from NASPA was obtained; the pages are silent on redistribution. Renewal is annual per the Licensing page, so re-check the terms around a year from now.
 - The NASPA source file (with definitions) is git-ignored (`NWL2023*.txt`) and must not be committed.
 
 ## Deployment
@@ -38,5 +38,5 @@ Verified 2026-12-16 (before the dictionary switch; after it: `npm test` 9 pass, 
 ## Possible next steps
 
 1. Optional: attach a custom domain to the Cloudflare Worker.
-2. Get NASPA's confirmation of licence, credit wording and public-repo redistribution (see above); record the renewal date.
+2. Re-check NASPA's licensing terms annually (see above); optionally ask NASPA for their preferred credit wording.
 3. (Decided: no CI. Tests run locally via the `pre-push` hook.)
