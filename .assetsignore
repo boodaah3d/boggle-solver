@@ -1,0 +1,11 @@
+# Files in the repo root that should not be published as part of the site.
+.assetsignore
+wrangler.jsonc
+.agents
+.claude
+.gitignore
+test
+scripts
+src/cli.js
+package.json
+*.md
