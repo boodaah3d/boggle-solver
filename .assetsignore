@@ -9,3 +9,6 @@ scripts
 src/cli.js
 package.json
 *.md
+.git
+.wrangler
+node_modules
