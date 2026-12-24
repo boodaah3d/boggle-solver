@@ -2,20 +2,27 @@
 body { font: 16px/1.4 system-ui, sans-serif; margin: 0; }
 main { max-width: 360px; margin: 0 auto; padding: 16px; }
 h1 { font-size: 1.4rem; text-align: center; }
-#grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: Canvas; padding-block: 4px; }
+/* Keep the board in view while scrolling the word list, unless the screen is too short. */
+@media (min-height: 600px) { #grid { position: sticky; top: 0; z-index: 1; } }
+.tile { position: relative; }
+.tile[data-step]::after {
+  content: attr(data-step); position: absolute; top: 4px; left: 7px;
+  font: 700 .8rem system-ui, sans-serif; color: #fff; pointer-events: none;
+}
 .cell {
   aspect-ratio: 1; width: 100%; box-sizing: border-box; text-align: center;
   font: 700 1.8rem system-ui, sans-serif; text-transform: uppercase;
-  border: 2px solid #8886; border-radius: 10px; padding: 0; position: relative;
+  border: 2px solid #8886; border-radius: 10px; padding: 0;
 }
 .cell.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-.cell.on::after { content: attr(data-step); }
 .actions { display: flex; gap: 10px; justify-content: center; margin: 14px 0; }
 button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
 button.secondary { background: #8888; }
 #stats { text-align: center; font-weight: 600; }
 #results { columns: 3; list-style: none; padding: 0; font-family: ui-monospace, monospace; }
-#results li { padding: 1px 0; cursor: default; }
-#results li:hover { color: var(--accent); font-weight: 700; }
+.word { display: block; width: 100%; padding: 3px 4px; border-radius: 4px; background: none; color: inherit; text-align: left; touch-action: manipulation; }
+.word:hover { color: var(--accent); font-weight: 700; }
+.word[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 700; }
 .muted { text-align: center; color: #888; font-size: .8rem; }
 .credit a { color: inherit; }

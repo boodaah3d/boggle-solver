@@ -46,8 +46,9 @@ test('a cell cannot be reused within a word', () => {
 });
 
 test('returned path spells the word', () => {
-  const board = parseBoard('c a r t s x x x x x x x x x x x'.replace(/ x/g, ' x'));
+  const board = parseBoard('c a r t s x x x x x x x x x x x');
   const r = solve(small, board);
+  assert.ok(r.length > 0);
   for (const { word, path } of r) {
     assert.equal(path.map((i) => board.tiles[i]).join(''), word);
     for (let i = 1; i < path.length; i++) {
@@ -72,10 +73,9 @@ test('matches naive trie solver on random boards (full dictionary)', () => {
   }
   const naive = (tiles, size) => {
     const out = new Set();
-    const seen = new Set();
     const go = (cell, node, used) => {
       for (const ch of tiles[cell]) { node = node[ch]; if (!node) return; }
-      if (node.$) out.add(tiles[cell] && collect.join(''));
+      if (node.$) out.add(collect.join(''));
       used.add(cell);
       const r = (cell / size) | 0, c = cell % size;
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
@@ -88,7 +88,6 @@ test('matches naive trie solver on random boards (full dictionary)', () => {
     };
     const collect = [];
     for (let i = 0; i < tiles.length; i++) { collect.push(tiles[i]); go(i, root, new Set()); collect.pop(); }
-    void seen;
     return [...out].sort();
   };
   let seed = 12345;

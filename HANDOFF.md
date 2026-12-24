@@ -1,12 +1,16 @@
 # Handoff
 
-Last updated: 2026-12-17
+Last updated: 2026-12-24
 
 ## State
 
 Complete and working. The 2014 PHP/jQuery app was rewritten as a static, dependency-free ES-module project (see [README.md](README.md)). Deployed to Cloudflare Workers (static assets, free tier) at https://boggle-solver.kennethferguson.workers.dev, auto-built from `main` on every push. The old PHP demo at boodaah.com/boggle has been down for a long time; the GitHub repo's URL now points at the Cloudflare site.
 
 Verified 2026-12-16 (before the dictionary switch; after it: `npm test` 9 pass, ~0.12 ms/board): `npm test` (9 pass), `npm run bench` (~0.12 ms/board vs ~7.4 s for the PHP on the same board), identical 248-word output to the legacy solver on one board, web UI solves and shows paths in the in-app browser.
+
+2026-12-24, after a code review: fixed a second keystroke in a cell crashing the web UI, path step numbers never drawing, and a confusing `--words` error; added tap/click/keyboard word paths with the board sticky above the list (screens at least 600px tall). `npm test`: 14 pass. Checked in the in-app browser at desktop and emulated 375x812; not tried on a physical phone.
+
+Owner's decisions (2026-12-24): the board is always 4x4 in practice, so the solver's limit above 25 cells stays as is; typing `q` gives the Qu tile and users are expected to learn not to type the `u`.
 
 ## What changed and why
 

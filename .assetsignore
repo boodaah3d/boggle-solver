@@ -13,3 +13,9 @@ package.json
 .git
 .wrangler
 node_modules
+
+# Local secrets
+.env
+.env.*
+.dev.vars
+.dev.vars.*

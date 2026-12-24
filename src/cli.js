@@ -16,7 +16,7 @@ const json = flag('--json');
 const wordsFlag = flag('--words');
 const wordsPath = wordsFlag ? wordsFlag[1] : fileURLToPath(new URL('../data/words.txt', import.meta.url));
 const boardText = args.join(' ');
-if (!boardText) {
+if (!boardText || (wordsFlag && !wordsPath)) {
   console.error('usage: node src/cli.js <board> [--words path] [--json]');
   process.exit(1);
 }

@@ -1,3 +1,9 @@
 .DS_Store
 
 NWL2023*.txt
+
+# Local secrets
+.env
+.env.*
+.dev.vars
+.dev.vars.*

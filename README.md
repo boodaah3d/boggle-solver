@@ -13,6 +13,8 @@ npm test                               # unit tests + cross-check against a naiv
 npm run bench                          # time 1000 random boards
 ```
 
+In the web UI, hover over a word to see its path, or click or tap it to keep the path shown (again to hide it).
+
 Board input: letters, optionally space-separated by row. `q` means the single **Qu** tile. Any square size works (4x4, 5x5).
 
 ## How it works
